@@ -1,0 +1,57 @@
+# Configuration for EV Price Prediction System
+
+app:
+  name: "EV & Car Price Prediction System"
+  version: "2.0.0"
+  debug: false
+
+model:
+  random_state: 42
+  test_size: 0.15
+  cv_folds: 5
+  models:
+    - "random_forest"
+    - "xgboost"
+    - "lightgbm"
+    - "catboost"
+  ensemble_method: "stacking"  # Options: stacking, voting, blending
+
+features:
+  categorical:
+    - "name"
+    - "company"
+    - "fuel_type"
+  numerical:
+    - "year"
+    - "kms_driven"
+  derived:
+    - "car_age"
+    - "depreciation_rate"
+    - "price_per_km"
+    - "km_per_year"
+    - "is_premium_brand"
+    - "is_ev"
+
+ev:
+  battery_degradation_annual: 0.018  # 1.8% per year (2024 Geotab data)
+  battery_replacement_cost_per_kwh: 150  # USD
+  typical_battery_capacity_kwh: 60
+  ev_premium_percentage: 15  # EVs typically command 15% premium when new
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: false
+  log_level: "info"
+
+data:
+  raw_path: "data/raw/"
+  processed_path: "data/processed/"
+  model_path: "models/"
+
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+  rotation: "500 MB"
+  retention: "10 days"
